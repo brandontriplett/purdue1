@@ -14,15 +14,18 @@ USER_DIR = ROOT / "pyrpl_data"
 os.makedirs(USER_DIR, exist_ok=True)
 os.environ["PYRPL_USER_DIR"] = str(USER_DIR)
 
+from laserlock.connection import FPGA_REMOTE_BIN, FPGA_REMOTE_DIR, HOSTNAME, PYRPL_CONFIG
 from pyrpl import Pyrpl
 
 print("Launching PyRPL GUI and flashing the PyRPL FPGA...")
 p = Pyrpl(
-    config="my_config",
-    hostname="rp-f0c970.local",
+    config=PYRPL_CONFIG,
+    hostname=HOSTNAME,
     user_dir=str(USER_DIR),
     reloadfpga=True,
     gui=True,
+    serverdirname=FPGA_REMOTE_DIR,
+    serverbinfilename=FPGA_REMOTE_BIN,
 )
 print(f"PyRPL GUI is running. Config/data: {USER_DIR}")
 input("Press Enter to quit...")

@@ -15,6 +15,11 @@ from pyrpl import Pyrpl
 
 HOSTNAME = "rp-f0c970.local"
 PYRPL_CONFIG = "my_config"
+# OS 2 overlay.sh loads these exact paths and ignores the ones PyRPL passes.
+# Doubled slashes stop Windows os.path.join from putting backslashes in the
+# remote path. PyRPL 0.9.9+ uploads fpga.bin instead and will not flash.
+FPGA_REMOTE_DIR = "//opt//pyrpl//"
+FPGA_REMOTE_BIN = "fpga.bit.bin"
 
 _OUTPUT_MODULES = (
     "asg0",
@@ -108,6 +113,8 @@ def connect(
         user_dir=user_dir,
         reloadfpga=bool(reloadfpga),
         gui=gui,
+        serverdirname=FPGA_REMOTE_DIR,
+        serverbinfilename=FPGA_REMOTE_BIN,
     )
     rp = p.rp
     _print_fpga_overlay(rp)
