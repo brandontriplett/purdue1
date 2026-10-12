@@ -1,0 +1,14 @@
+# Python 3.10–3.13 (this lab last ran 3.13).
+#   python3 -m venv .venv
+#   source .venv/bin/activate          # Windows: .venv\Scripts\activate
+#   pip install -r requirements.txt
+# Then open Laser_Lock_main.ipynb / Laser_Power.ipynb with that kernel.
+
+numpy>=1.26
+scipy>=1.11
+matplotlib>=3.8
+pyrpl[qt-pyqt5]>=0.9.8.0
+paramiko>=2.0
+pyserial>=3.5
+ipykernel>=6.0
+pytest>=8.0
